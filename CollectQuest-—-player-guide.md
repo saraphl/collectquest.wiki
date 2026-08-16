@@ -1,10 +1,6 @@
-# CollectQuest — player guide
-
-A short reference for how the game works. By far the biggest driver of your progress is you simply doing your Anki reviews.
-
 ## The basics
 
-Answer cards, earn XP, gain levels. Along the way you earn gold and gems, spend them in
+By far the biggest driver of your progress is you simply doing your Anki reviews. Answer cards, earn XP, gain levels. Along the way you earn gold and gems, spend them in
 a shop on collectible items, and those items make everything you earn a little bigger.
 
 The game's "day" is Anki's day, not midnight — it follows **Preferences → Scheduler →
