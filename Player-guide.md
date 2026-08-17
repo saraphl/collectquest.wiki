@@ -132,8 +132,8 @@ slots — owning an item is the same as using it, and everything you own counts 
 | **Gold %** | Raises gold from quests, level-ups and streak rewards. |
 | **Gold per payout** | Added in full to level-up and streak gold, and at half strength to quest gold. |
 | **Gem luck %** | Improves the gem chance on level-up (base 15%), on the clear-the-day bonus (base 5%), and on the streak gem reward — and at half strength on the quest luck roll. |
-| **Quest gem chance %** | Improves the quest luck roll only. Works even if you own no luck items. |
-| **Streak reward %** | Scales the whole 7-day streak payout, and improves its gem roll. |
+| **Quest&nbsp;gem&nbsp;chance&nbsp;%** | Improves the quest luck roll only. Works even if you own no luck items. |
+| **Streak&nbsp;reward&nbsp;%** | Scales the whole 7-day streak payout, and improves its gem roll. |
 | **Prestige points** | Grants an extra point each time you prestige, on top of the level payout. |
 
 Percentages are added up, never multiplied together: +10% XP from items and +30% XP from a
