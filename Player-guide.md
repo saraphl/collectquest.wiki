@@ -32,7 +32,7 @@ Level 2 takes 100 XP, and each level after that 20 more than the last. Leveling 
 
 Two quests are rolled each day, sized from the reviews Anki has actually scheduled for you,
 so a quest can never ask for more than Anki will hand you. You'll never get two of the same
-kind on one day. A third — clearing the day — is always there.
+kind on one day. A third, bonus quest, tasking you with completing all your due reviews, will be there every day.
 
 | Quest | What it asks for | XP | Gold | Gem instead of gold |
 |---|---|---|---|---|
