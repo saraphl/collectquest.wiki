@@ -32,18 +32,13 @@ Two quests are rolled each day, sized from the reviews Anki has actually schedul
 so a quest can never ask for more than Anki will hand you. You'll never get two of the same
 kind on one day. A third, bonus quest, tasking you with completing all your due reviews, will be there every day.
 
-| Quest | What it asks for | XP | Gold | Gem instead of gold |
+| Quest | What it asks for | XP | Gold | Gem |
 |---|---|---|---|---|
 | Review cards (all decks) | 30–70% of due, at least 30 | 20–140 | 8–24 | 14–30% |
 | Review cards (one deck) | 30–70% of deck's due, at least 30 | scaled by deck size | scaled likewise | scaled likewise |
 | Get answers correct | 15–30% of due, at least 15 | 30–85 | 8–18 | 14–22% |
 | Study new cards | 3–6 new cards | 25–50 | 6–12 | 14% |
 | Bonus quest | every card Anki had due | 40 | 10 | 10% |
-
-Every quest pays its XP, plus **either** the gold or a gem — never both. Which one is decided
-when the quest is created, and within each band the bigger the target rolled, the more it pays
-and the likelier the gem. On top of that, finishing any quest rolls separately for a further
-bonus gem, so a quest whose reward was already a gem can hand you two.
 
 Every answer counts towards "Review cards" quests, including `Again` — but only on reviewed cards, not new. 
 "Get answers correct" quest is advanced with `Good` or `Easy` answers, on both reviews and new cards.
@@ -79,10 +74,9 @@ get the 15 items that have no gold price.
 | Where gems come from | What you get |
 |---|---|
 | Shop | 30 gold for a random color, 45 for the color on offer, 60 for the one you have fewest of |
-| Levelling up | One guaranteed gem every 5th level, plus a 15% chance on any level-up |
-| Daily quest reward | Some quests pay a gem instead of gold, decided when the quest is rolled |
-| Daily quest gem roll | Every finished quest rolls for a bonus gem |
-| 7-day streak | Chance to obtain 2 gems (1 below level 20) |
+| Leveling up | One guaranteed gem every 5th level, plus a 15% chance on any level-up |
+| Daily quest reward | Some quests pay a gem alongside their gold, decided when the quest is rolled |
+| 7-day streak | 2 gems (1 below level 20), plus a gem luck roll on top |
 
 Every one of those except the shop is improved by **gem luck** from your items, so gems compound:
 more gems means more crafted items, which means more luck. When the 15% level-up roll succeeds
@@ -91,9 +85,10 @@ guaranteed gem stacks on top of both — so a single level can pay out three.
 
 ## Streak
 
-Your streak is read from Anki's own review history, so it survives reinstalls and counts days
-you studied on any device. Every 7 days in a row pays one reward, and you can see which type
-is coming:
+Your streak is read from Anki's own review history, but it can only be as long as the number of days
+since you launched CollectQuest for the first time.
+
+Every 7 days in a row pays one reward, and you can see which type is coming:
 
 | Type | Payout at level 20 | at level 50 |
 |---|---|---|
@@ -132,13 +127,11 @@ slots — owning an item is the same as using it, and everything you own counts 
 | **XP per review** | Added to a card's value before the button share is taken, so `Good` gains the full amount and `Again` a fifth of it. Answers only — it does not touch quest rewards. |
 | **Gold %** | Raises gold from daily quests, level-ups and streak rewards. |
 | **Gold earned** | Added in full to level-up and streak gold, and at half strength to daily quest gold. |
-| **Gem luck %** | Improves the gem chance on level-up and on the streak gem reward at full strength, and on every daily quest's gem roll at half strength. |
-| **Quest&nbsp;gem&nbsp;chance&nbsp;%** | Improves every daily quest's gem roll. Works even if you own no luck items. |
+| **Gem luck %** | Multiplies every gem chance in the game — each quest's, the level-up gem, and the streak gem. |
 | **7&#8209;day&nbsp;streak&nbsp;reward&nbsp;%** | Scales the whole 7-day streak payout, and improves its gem roll. |
 | **Prestige points** | Grants an extra point each time you prestige, on top of the level payout. |
 
-Percentages are added up, never multiplied together: +10% XP from items and +30% XP from a
-prestige upgrade give +40%, not +43%.
+Once gem luck % is applied to the base gem chance, the final chance pushed past 100% pays one gem outright and rolls what's left over for another, so 120% is a guaranteed gem plus a 20% shot at a second — no luck is ever wasted.
 
 ## Items
 
@@ -152,52 +145,52 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 |---|---|---|---|---|
 | Bracelet | 1 | 40g | yes | +2g earned, +1% XP |
 | Cup | 1 | 25g | yes | +2g earned |
-| Fish | 1 | 42g | yes | +3% gem luck |
-| Package | 1 | 28g | yes | +2% gem luck |
+| Fish | 1 | 42g | yes | +5% gem luck |
+| Package | 1 | 28g | yes | +3% gem luck |
 | Red Potion | 1 | 40g | yes | +2% XP |
 | Stone | 1 | 32g | yes | +1 XP per review |
 | Blue Potion | 5 | 55g | yes | +1 XP per review |
 | Hard Tooth | 5 | 45g | yes | +3g earned |
-| Poison Tooth | 5 | 50g | yes | +3% gem luck |
-| Red Tooth | 5 | 48g | yes | +2g earned, +2% gold |
+| Poison Tooth | 5 | 50g | yes | +5% gem luck |
+| Red Teeth | 5 | 48g | yes | +2g earned, +2% gold |
 | Axe | 8 | 60g | yes | +2% XP, +1% gold |
 | Crystal | 8 | 65g | yes | +2 XP per review |
-| Wood Shield | 8 | 70g | yes | +1% gem luck, +1g earned |
+| Wood Shield | 8 | 70g | yes | +2% gem luck, +1g earned |
 | Hammer | 10 | 80g | yes | +4g earned |
 | Red Potion II | 10 | 75g | yes | +3% XP |
 | Bronze Key | 12 | 120g | yes | Unlocks manual shop refresh: 1 free/day, then 15g+ |
 | Blue Potion II | 14 | 105g | yes | +2 XP per review |
 | Strong Axe | 14 | 95g | yes | +2% XP, +2% gold |
 | Strong Hammer | 16 | 120g | yes | +4g earned, +5% gold |
-| Lucky Clover | 18 | 333g | yes | +6% gem luck |
+| Lucky Clover | 18 | 333g | yes | +10% gem luck |
 | Great Axe | 22 | 150g | yes | +4% XP, +3% gold |
 | Red Potion III | 22 | 145g | yes | +5% XP |
 | Great Hammer | 24 | 190g | yes | +8% gold |
 | Blue Potion III | 26 | 231g | yes | +3 XP per review |
-| Dragon Tooth | 26 | 200g | yes | +5% quest gem chance |
+| Dragon Teeth | 26 | 200g | yes | +8% gem luck |
 | Gold Ring | 30 | 250g | yes | +10% gold |
 | Epic Axe | 35 | 290g | yes | +6% XP, +4% gold |
 | Red Potion IV | 35 | 280g | yes | +8% XP |
 | Epic Hammer | 40 | 300g | yes | +12% gold |
 | Blue Potion IV | 45 | 374g | yes | +4 XP per review |
-| Sword | 45 | 350g | yes | +10% quest gem chance |
+| Sword | 45 | 350g | yes | +16% gem luck |
 | Red Gem | 50 | 400g | yes | +20% 7-day streak reward |
 | Blue Potion V | 55 | 473g | yes | +5 XP per review |
 | Red Potion V | 55 | 420g | yes | +10% XP |
 | Crown | 60 | 500g | yes | +4% XP, +8% gold |
 | Meat Feast | 65 | 380g | no | +2 XP per review, +3g earned |
 | Shield | 70 | 550g | yes | +8% XP, +4% gold |
-| Falcon Bow | 72 | 520g | yes | +15% quest gem chance |
+| Falcon Bow | 72 | 520g | yes | +24% gem luck |
 | Reinforced Shield | 78 | 650g | no | +8% gold, +4% XP |
 | Legendary Hammer | 80 | 580g | yes | +18% gold |
 | Legendary Axe | 85 | 800g | yes | +15% XP, +5% gold |
-| Candle of Focus | 90 | 750g | no | +20% quest gem chance |
+| Candle of Focus | 90 | 750g | no | +32% gem luck |
 | War Hammer | 90 | 900g | no | +20% gold, +2% XP |
 | Battle Axe | 95 | 900g | no | +17% XP, +5% gold |
 | Piggy Bank | 95 | 900g | no | +5g earned, +10% gold |
 | Chronicle of Ascension | 100 | 1500g | no | +1 prestige point per prestige, +5% XP |
 | Snow Banner | 105 | 850g | no | +30% 7-day streak reward |
-| Enchanted Lamp | 110 | 900g | no | +10% gold, +10% quest gem chance |
+| Enchanted Lamp | 110 | 900g | no | +10% gold, +16% gem luck |
 
 ### Obtainable with gems only (15)
 
@@ -206,18 +199,18 @@ of each of the five colors, which rolls a random item you don't own yet.
 
 | Item | Level | Effect |
 |---|---|---|
-| Leaf | 8 | +4% gem luck |
+| Leaf | 8 | +6% gem luck |
 | Blue Ring | 18 | +4% XP, +1 XP per review |
 | Silver Key | 22 | Shop auto-refresh every 2 hours instead of 4 |
 | Island | 26 | +15% 7-day streak reward |
 | Coin Chest | 30 | +8g earned, +5% gold |
-| Skull | 40 | +10% gold, +6% gem luck |
+| Skull | 40 | +10% gold, +10% gem luck |
 | Golden Key | 45 | 2 free manual shop refreshes per day instead of 1 |
 | Trophy Cup | 50 | +15% gold |
-| Void's Eye | 50 | +6% XP, +6% gold, +6% gem luck |
-| Blue Shield | 55 | +25% quest gem chance |
+| Void's Eye | 50 | +6% XP, +6% gold, +10% gem luck |
+| Blue Shield | 55 | +40% gem luck |
 | Palm Tree | 60 | +8g earned |
-| Gemstone | 70 | +12% gold, +8% gem luck |
+| Gemstone | 70 | +12% gold, +13% gem luck |
 | Lucky Necklace | 78 | +2% XP, +2% gold |
 | Rune Gemstone | 80 | +10% XP, +10% gold |
 | Tome of Beginnings | 90 | +1 prestige point per prestige |
@@ -236,11 +229,118 @@ in order.
 
 Owning a higher tier key doesn't interfere with the effects of the previous tiers.
 
+
+## Milestones
+
+**Unlocks at level 10.** Once you've [prestiged](#prestige) it stays unlocked no matter what level you drop back to.
+
+Fourteen goals worked through one at a time, in a fixed order. Each pays a reward, and the next
+one only opens when the current one is done. **Counters start from zero the moment a milestone
+opens** — nothing you did before it counts.
+
+The `CollectQuest` panel shows the one you're on. The `▸` button beside it opens the full track.
+
+| # | Goal | Reward |
+|---|---|---|
+| 1 | Reach a new 4-day streak | Streak accumulator, +5% cap |
+| 2 | Complete the bonus quest 3 times | Bonus quest XP +15% |
+| 3 | Complete both daily quests 5 times | Targeted craft |
+| 4 | Reach a new 8-day streak | Bonus quest can award buffs (15%) |
+| 5 | Craft 3 items | Accumulator to +10% cap |
+| 6 | Complete the bonus quest 5 times | Quest reroll, once a week |
+| 7 | Complete both daily quests 10 times | Shop offers 4 items |
+| 8 | Prestige 2 times | Magnets appear in the shop |
+| 9 | Reach a new 12-day streak | Accumulator to +15% cap |
+| 10 | Craft 6 items | Bonus quest gold +20% |
+| 11 | Complete the bonus quest 7 times | Buff drop chance to 20% |
+| 12 | Complete both daily quests 15 times | Accumulator to +20% cap |
+| 13 | Complete the bonus quest 10 times | Buff drop chance to 25% |
+| 14 | Prestige 4 times | Accumulator also boosts gold |
+
+**Quest reroll** puts a `⟳` button on each unfinished daily quest once #6 is done. It swaps that
+quest for a different kind, keeping the other one and its progress, and can be used once every
+seven days.
+
+**Craft milestones state their position** rather than shrinking or quietly completing. If fewer
+items remain craftable than the milestone still needs, the row reads `(will require prestiging)` —
+prestiging empties your collection and so refills the pool. A level-up can take the note back off
+by unlocking new items.
+
+**Targeted craft** narrows crafting to the 15 items that have no gold price — the ones crafting is
+the only route to — at the usual cost. Once you own all of those that have unlocked at your level,
+crafting goes back to drawing from everything.
+
+Milestones survive a prestige. Everything else resets; the track doesn't.
+
+### Streak accumulator
+
+Unlocked by the first milestone and charges **1% per day**, up to a cap, and is lost when the streak breaks. 
+It adds to your XP bonus, so it's worth most early on, when you own few items.
+
+Streak accumulator has to be progressively charged, so **it starts from zero on the day you unlock it**, 
+even if you already have a long streak going — the same rule every milestone objective follows.
+
+The track raises the cap in four steps, to a maximum of **+20%**. Magnets raise how fast it charges,
+so the time to fill it stays roughly the same as the ceiling rises.
+
+Once milestone #14 is done and its 15 magnets are found,
+the same charge is added to your **gold** bonus as well as your XP. You can see the current charge
+at the bottom of the milestones window, along with the streak feeding it and which stats it feeds.
+
+### Temporary buffs
+
+From milestone #4 on, completing the bonus quest can drop a buff. It lasts **3 days** and starts
+itself — there's nothing to activate and nothing to save for later. The drop chance is 15%, rising
+to 20% and then 25% further along the track. A running buff shows under the milestone row in the
+panel.
+
+| Buff | Group | What it does |
+|---|---|---|
+| Reviews pay 20% more XP | Reviews | Reviews only — quest and streak rewards are unaffected |
+| Double quest rewards, bonus quest included | Quests | Doubles their XP, gold and gems |
+| Everything in the shop costs 20% less gold | Shop | Items, gems, magnets and paid refreshes |
+| Crafting costs 4 gems instead of 5 | Crafting | The color you have fewest of is free |
+| Every gem reward is the most-needed color | Crafting | Changes which gem arrives, never how many |
+| Double gem rewards | Crafting | Every gem you're *awarded* — shop purchases are unaffected |
+
+**Only one buff per group runs at a time**, so the three crafting buffs never stack. Buffs from
+different groups can run together.
+
+A doubler doubles whatever the reward actually pays, so a quest whose gem luck pushed it to 2 gems
+pays 4. The two doublers don't compound, though — with both running, a quest gem is still only
+doubled once. The extra gems roll their own colors rather than copying the ones they double, so a
+doubled reward isn't twice as lopsided as a normal one.
+
+### Magnets
+
+Magnets upgrade the accumulator. Each of the first three caps the track grants opens a faster
+charge rate; the fourth upgrade is the closing one and changes what the charge does instead:
+
+| Unlocked by | Magnets needed | What it does |
+|---|---|---|
+| Accumulator to +10% cap | 3 | charges 1.5% per day |
+| Accumulator to +15% cap | 5 | charges 2% per day |
+| Accumulator to +20% cap | 10 | charges 2.5% per day |
+| Milestone #14 | 15 | the charge also counts as **gold** bonus |
+
+**Magnets only turn up while an upgrade is in progress.** With nothing to collect for, they stop
+appearing — including in the gaps between filling one upgrade and the track unlocking the next.
+
+Completing the bonus quest has a 10% chance of dropping one, rolled separately from the buff, so a
+single completion can give both. This starts as soon as the first upgrade opens.
+
+The shop only stocks them once milestone #8 is done. From then on a restock has the same 10%
+chance of offering one in place of an item, at a flat 50 gold, never more than one at a time —
+and since a restock only happens while you have the shop open, you never miss one. Once you own
+every item the shop drops its item list, so magnets stop appearing there until you prestige.
+
+The upgrade completes itself the moment you find the last magnet.
+
 ## Prestige
 
 From **level 50** you can prestige: your XP, level, gold, gems, items, house and quests all
-reset, in exchange for permanent prestige points. Your points, the upgrades you've bought and
-your interface settings survive. Difficulty goes back to Steady and you're asked to pick again.
+reset, in exchange for permanent prestige points. Your points, the upgrades you've bought, your
+[milestones](#milestones) and your interface settings survive. Difficulty goes back to Steady and you're asked to pick again.
 
 **You lose the items themselves, not just access to them.** Your collection is emptied, and
 reaching an item's level again doesn't give it back — you have to buy or craft it a second
@@ -270,7 +370,7 @@ can't be banked during your first climb to level 50.
 | Global gold | +30% gold |
 | Starting gold | +100 gold at the start of each run |
 | Streak reward | Doubles a 7-day streak payout (then triples, and so on) |
-| Quest reward | +40% chance of a gem from daily quests |
+| Gem luck | +20% gem luck |
 
 Upgrades get dearer as you deepen them: the first level of an upgrade costs 1 point, the
 second 2, the third 3, and so on. Spreading points across several upgrades is much cheaper
