@@ -24,7 +24,7 @@ and so on; the leftovers are saved up and paid out as whole points.
 
 ## Levels
 
-Level 2 takes 100 XP, and each level after that 20 more than the last. Leveling up pays 20 gold and has a 15% chance of a gem. There is no level cap, but after level 50 you might consider the [prestige](#prestige) feature. In the `CollectQuest` window there's a picture of your house that changes as you level up. It stops changing at **level 153**. 
+Level 2 takes 100 XP, and each level after that 20 more than the last. Leveling up pays 20 gold and has a 15% chance of a gem. There is no level cap, but after level 50 you might consider the [prestige](#prestige) feature. In the `CollectQuest` window there's a picture of your house that changes as you level up. It stops changing at **level 153**.
 
 ## Daily quests
 
@@ -109,9 +109,9 @@ can hold a collectible or a gem.
   names that day, or 60 for the one you have fewest of. You never pick the color yourself.
 - **Crafting**: one gem of each of the 5 colors makes a random item you don't own yet.
   Some items can *only* be obtained this way — they have no gold price. See [Gems](#gems).
-- **Auto-refresh** happens every 4 hours for everyone, with no key needed. A Silver Key
+- **Automatic restock** happens every 4 hours for everyone, with no key needed. A Silver Key
   halves that to every 2 hours.
-- **Manual refresh** needs at least a Bronze Key. That gives you one free refresh a day (two with the
+- **Manual restock** needs at least a Bronze Key. That gives you one free restock a day (two with the
   Golden Key), after which each costs 15 gold, rising by 15 every time.
 - **Trading**, once you own every item, you can trade all your gold for XP at 3 XP per gold piece, and each
   gem becomes 90 XP.
@@ -158,7 +158,7 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 | Wood Shield | 8 | 70g | yes | +2% gem luck, +1g earned |
 | Hammer | 10 | 80g | yes | +4g earned |
 | Red Potion II | 10 | 75g | yes | +3% XP |
-| Bronze Key | 12 | 120g | yes | Unlocks manual shop refresh: 1 free/day, then 15g+ |
+| Bronze Key | 12 | 120g | yes | Lets you restock the shop: 1 free/day, then 15g+ |
 | Blue Potion II | 14 | 105g | yes | +2 XP per review |
 | Strong Axe | 14 | 95g | yes | +2% XP, +2% gold |
 | Strong Hammer | 16 | 120g | yes | +4g earned, +5% gold |
@@ -201,11 +201,11 @@ of each of the five colors, which rolls a random item you don't own yet.
 |---|---|---|
 | Leaf | 8 | +6% gem luck |
 | Blue Ring | 18 | +4% XP, +1 XP per review |
-| Silver Key | 22 | Shop auto-refresh every 2 hours instead of 4 |
+| Silver Key | 22 | New stock every 2 hours instead of 4 |
 | Island | 26 | +15% 7-day streak reward |
 | Coin Chest | 30 | +8g earned, +5% gold |
 | Skull | 40 | +10% gold, +10% gem luck |
-| Golden Key | 45 | 2 free manual shop refreshes per day instead of 1 |
+| Golden Key | 45 | 2 free restocks per day instead of 1 |
 | Trophy Cup | 50 | +15% gold |
 | Void's Eye | 50 | +6% XP, +6% gold, +10% gem luck |
 | Blue Shield | 55 | +40% gem luck |
@@ -223,9 +223,9 @@ in order.
 
 | Key | Level | How to get it | What it does |
 |---|---|---|---|
-| Bronze | 12 | 120 gold, or crafting | Unlocks manual refresh: 1 free a day, then 15 gold, rising by 15 each time |
-| Silver | 22 | Crafting, requiring Bronze | Shop refreshes by itself every 2 hours instead of 4 |
-| Golden | 45 | Crafting, requiring Silver | 2 free manual refreshes a day instead of 1 |
+| Bronze | 12 | 120 gold, or crafting | Unlocks manual restocking: 1 free a day, then 15 gold, rising by 15 each time |
+| Silver | 22 | Crafting, requiring Bronze | Shop restocks by itself every 2 hours instead of 4 |
+| Golden | 45 | Crafting, requiring Silver | 2 free manual restocks a day instead of 1 |
 
 Owning a higher tier key doesn't interfere with the effects of the previous tiers.
 
@@ -298,7 +298,7 @@ panel.
 |---|---|---|
 | Reviews pay 20% more XP | Reviews | Reviews only — quest and streak rewards are unaffected |
 | Double quest rewards, bonus quest included | Quests | Doubles their XP, gold and gems |
-| Everything in the shop costs 20% less gold | Shop | Items, gems, magnets and paid refreshes |
+| Everything in the shop costs 20% less gold | Shop | Items, gems, magnets and paid restocks |
 | Crafting costs 4 gems instead of 5 | Crafting | The color you have fewest of is free |
 | Every gem reward is the most-needed color | Crafting | Changes which gem arrives, never how many |
 | Double gem rewards | Crafting | Every gem you're *awarded* — shop purchases are unaffected |
@@ -340,7 +340,10 @@ The upgrade completes itself the moment you find the last magnet.
 
 From **level 50** you can prestige: your XP, level, gold, gems, items, house and quests all
 reset, in exchange for permanent prestige points. Your points, the upgrades you've bought, your
-[milestones](#milestones) and your interface settings survive. Difficulty goes back to Steady and you're asked to pick again.
+[milestones](#milestones) and your interface settings survive.
+
+A `Prestige` button appears in the `CollectQuest` window, left of `Options`, once prestige is
+within reach, and stays there afterwards.
 
 **You lose the items themselves, not just access to them.** Your collection is emptied, and
 reaching an item's level again doesn't give it back — you have to buy or craft it a second
@@ -348,9 +351,8 @@ time, at full price. That's the real cost of prestiging early, since items unloc
 level 110.
 
 **Your streak is not affected.** It's read from Anki's review history, so both the current run
-and your all-time best reappear as soon as the game next checks. One quirk: the count of 7-day
-rewards you've already claimed *does* reset, so prestiging in the middle of a long streak pays
-out one reward straight away.
+and your all-time best reappear as soon as the game next checks, and a reward you've already
+claimed isn't paid a second time.
 
 You gain **2 points at level 50, plus 1 more for every full 10 levels above it**. So level 60
 pays 3, level 100 pays 7. The two tomes each add 1 more to every prestige you do while you hold
@@ -366,11 +368,11 @@ can't be banked during your first climb to level 50.
 
 | Upgrade | Each level gives |
 |---|---|
-| Global XP | +30% XP |
-| Global gold | +30% gold |
+| XP bonus | +30% XP |
+| Gold bonus | +30% gold |
+| Gem luck | +30% gem luck |
 | Starting gold | +100 gold at the start of each run |
 | Streak reward | Doubles a 7-day streak payout (then triples, and so on) |
-| Gem luck | +20% gem luck |
 
 Upgrades get dearer as you deepen them: the first level of an upgrade costs 1 point, the
 second 2, the third 3, and so on. Spreading points across several upgrades is much cheaper
