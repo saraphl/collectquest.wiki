@@ -22,6 +22,8 @@ always pays — you never lose XP by admitting you forgot a card.
 Fractions are never thrown away. If an answer is worth 7.2 XP you'll be paid 7, 7, 7, 7, 8
 and so on; the leftovers are saved up and paid out as whole points.
 
+Using Anki's undo feature (`Ctrl+Z`) takes back what it paid — XP, gold, gems, and any quest progress it made. This add-on intentionally ignores Anki's redo feature, so if you want the card to count again, answer it again rather than redoing it.
+
 ## Levels
 
 Level 2 takes 100 XP, and each level after that 20 more than the last. Leveling up pays 20 gold and has a 15% chance of a gem. There is no level cap, but after level 50 you might consider the [prestige](#prestige) feature. In the `CollectQuest` window there's a picture of your house that changes as you level up. It stops changing at **level 153**.
@@ -37,7 +39,7 @@ kind on one day. A third, bonus quest, tasking you with completing all your due 
 | Review cards (all decks) | 30–70% of due, at least 30 | 20–140 | 8–24 | 14–30% |
 | Review cards (one deck) | 30–70% of deck's due, at least 30 | scaled by deck size | scaled likewise | scaled likewise |
 | Get answers correct | 15–30% of due, at least 15 | 30–85 | 8–18 | 14–22% |
-| Study new cards | 3–6 new cards | 25–50 | 6–12 | 14% |
+| Study new cards | 3–5 new cards, smaller targets more likely | 25–50 | 6–12 | 14% |
 | Bonus quest | every card Anki had due | 40 | 10 | 10% |
 
 Every answer counts towards "Review cards" quests, including `Again` — but only on reviewed cards, not new. 
@@ -277,15 +279,13 @@ Milestones survive a prestige. Everything else resets; the track doesn't.
 Unlocked by the first milestone and charges **1% per day**, up to a cap, and is lost when the streak breaks. 
 It adds to your XP bonus, so it's worth most early on, when you own few items.
 
-Streak accumulator has to be progressively charged, so **it starts from zero on the day you unlock it**, 
+Streak accumulator has to be progressively charged, so **it starts from 1 charge on the day you unlock it**, 
 even if you already have a long streak going — the same rule every milestone objective follows.
-
-The track raises the cap in four steps, to a maximum of **+20%**. Magnets raise how fast it charges,
-so the time to fill it stays roughly the same as the ceiling rises.
+The same applies when a cap raise is unlocked — it won't jump up in charges by more than 1 a day.
 
 Once milestone #14 is done and its 15 magnets are found,
-the same charge is added to your **gold** bonus as well as your XP. You can see the current charge
-at the bottom of the milestones window, along with the streak feeding it and which stats it feeds.
+the same charge that gives you XP bonus is added to your **gold** bonus as well. 
+You can see the current charge at the bottom of the milestones window.
 
 ### Temporary buffs
 
