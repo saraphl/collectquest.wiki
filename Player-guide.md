@@ -8,18 +8,17 @@ The game's "day" starts at whatever Anki's `Preferences → Scheduler → Next d
 
 ## XP per review
 
-Every button earns something. How much depends on the difficulty you picked in Options:
+Every button earns something. How much depends on the difficulty that was either assigned to you at the start or what you picked in Options window. Steady is considered "normal" difficulty. Casual earns 30% more XP per review, Heavy User 30% less. These are global modifiers.
+
+Answering a review with `Again` is worth 20% of `Good` and `Hard` 50%, on every difficulty.
 
 | Difficulty | Again | Hard | Good | Easy |
 |---|---|---|---|---|
-| Casual | 1.8 | 4.5 | 9 | 10.8 |
-| Steady | 1.44 | 3.6 | 7.2 | 8.64 |
-| Heavy User | 0.9 | 2.25 | 4.5 | 5.4 |
+| Casual | 1.82 | 4.55 | 9.1 | 10.92 |
+| Steady | 1.4 | 3.5 | 7 | 8.4 |
+| Heavy User | 0.98 | 2.45 | 4.9 | 5.88 |
 
-`Again` is worth 20% of `Good` and `Hard` 50%, on every difficulty. Pressing the honest button
-always pays — you never lose XP by admitting you forgot a card.
-
-Fractions are never thrown away. If an answer is worth 7.2 XP you'll be paid 7, 7, 7, 7, 8
+Fractions are never thrown away. If an answer is worth 3.5 XP you'll be paid 3, 4, 3, 4
 and so on; the leftovers are saved up and paid out as whole points.
 
 Using Anki's undo feature (`Ctrl+Z`) takes back what it paid — XP, gold, gems, and any quest progress it made. This add-on intentionally ignores Anki's redo feature, so if you want the card to count again, answer it again rather than redoing it.
@@ -49,12 +48,13 @@ ones don't count), and never asks for more than it has.
 
 ### Deck-specific quest requirement
 
-A deck qualifies only if all three hold:
+A deck qualifies only if all of these hold:
 
 - Its share of the day's due is **between 15% and 90%** — any smaller and the quest would be
   trivial, any larger and it would just repeat the all-decks quest.
 - It has **at least 30 cards due**, so the quest can never ask for more than the deck holds.
 - It isn't a filtered deck.
+- It isn't blacklisted in Options window.
 
 Deck counts include subdecks, exactly as the deck list shows them, so a quest for a parent
 deck also counts reviews done in its children. You can freely rename your deck (quest label will update), but deleting a deck will cancel the quest for that deck.
@@ -68,14 +68,29 @@ Taking cards off today's schedule afterwards — suspending, burying, deleting, 
 ## Gems
 
 Gems are the game's second currency. Their main use is crafting. Later on they can also be
-traded for XP once your collection is complete, or for prestige points once you can
+traded for XP once there's nothing left to craft, or for prestige points once you can
 [prestige](#prestige). They come in five colors: blue, green, pink, purple and yellow.
 
-Crafting spends one gem of every color and gives you a random item you don't own yet, drawn from
-everything unlocked at your level. Recent unlocks are strongly favored: an item that unlocks at
-your current level is 16 times as likely as one from 15 or more levels back, though past that
-point the bias stops growing and all the older items share the floor. Crafting is the only way to
-get the 17 gem-only items.
+Crafting gives you an item you don't own yet, drawn from everything unlocked at your level.
+Recent unlocks are strongly favored: an item that unlocks at your current level is 16 times as
+likely as one from 15 or more levels back.
+
+Your next craft is picked in advance and stays the same until you craft it, so waiting for a
+level-up won't change it. The item stays hidden, but the Craft button names its level range and
+price, e.g. `Craft a level 61–90 item (3 of each)`. It costs one gem of each color for every 30
+levels of the item's unlock level, rounded up:
+
+| Item unlocks at | Price |
+|---|---|
+| Level 1–30 | 1 of each color |
+| Level 31–60 | 2 of each color |
+| Level 61–90 | 3 of each color |
+| Level 91–120 | 4 of each color |
+| Level 121–150 | 5 of each color |
+
+If the item leaves the pool before you craft it, for example because you bought it for gold, a
+new one is picked. The same happens with "Craft gem-only items first" when a level-up unlocks a
+gem-only item you don't own yet, since that item now takes priority.
 
 | Where gems come from | What you get |
 |---|---|
@@ -112,14 +127,19 @@ can hold a collectible or a gem.
 
 - **Gems** come in three offers: 30 gold for a random color, 45 for whichever color the shop
   names that day, or 60 for the one you have fewest of. You never pick the color yourself.
-- **Crafting**: one gem of each of the 5 colors makes a random item you don't own yet.
-  Some items can *only* be obtained this way — they have no gold price. See [Gems](#gems).
+- **Crafting** makes an item you don't own yet, for one gem of each color per 30 levels of its
+  unlock level. Some items can *only* be obtained this way — they have no gold price.
+  See [Gems](#gems).
+- **Trading gems** needs the Prism. It trades the color you have most of for the one you have
+  fewest of: 2 for 1 at the start of each day, then one more gem for every trade after that.
 - **Automatic restock** happens every 4 hours for everyone, with no key needed. A Silver Key
   halves that to every 2 hours.
 - **Manual restock** needs at least a Bronze Key. That gives you one free restock a day (two with the
   Golden Key), after which each costs 15 gold, rising by 15 every time.
-- **Trading**, once you own everything the shop sells, you can trade all your gold for XP at 3 XP per
-  gold piece, and each gem becomes 90 XP.
+- **Trading for XP** opens for each currency once it has nothing left to buy, at any level. Once you
+  own every item sold for gold, you can trade all your gold for XP at 3 XP per gold piece. Once you
+  own every item crafting can make, you can trade all your gems for XP at 90 XP each. Gems stay on
+  sale either way.
 
 ## Stats
 
@@ -136,18 +156,18 @@ slots — owning an item is the same as using it, and everything you own counts 
 | **7&#8209;day&nbsp;streak&nbsp;reward&nbsp;%** | Scales the XP and gold of 7-day streak payouts, and is the chance of a bonus gem on weeks the gem reward is rolled. |
 | **Prestige points** | Grants an extra point each time you [prestige](#prestige), on top of the level payout. |
 | **Chance&nbsp;to&nbsp;find&nbsp;a&nbsp;dungeon** | Raises the chance an answered card uncovers a [dungeon](#dungeons) entrance. |
-| **Faster&nbsp;dungeon&nbsp;exploration** | Raises the chance of finding the next branching pathway, or the treasure room, inside a dungeon. |
+| **Faster&nbsp;dungeon&nbsp;exploration** | On average, each stage inside a dungeon takes less reviews to move on from. |
 
 Once gem luck % is applied to the base gem chance, the final chance pushed past 100% pays one gem outright and rolls what's left over for another, so 120% is a guaranteed gem plus a 20% shot at a second — no luck is ever wasted.
 
 ## Items
 
-78 items in total, from three places: the shop, gem crafting, and [dungeon](#dungeons) treasure.
+91 items in total, from three places: the shop, gem crafting, and [dungeon](#dungeons) treasure.
 An item can only be owned once, and everything you own counts together.
 
 The CollectQuest panel shows how many you have and what they add up to. The `▸` button beside the heading opens a separate window with full list of owned items.
 
-### Bought with gold (53)
+### Bought with gold (61)
 
 Available in the shop once you reach the listed level. Most can also turn up from gem crafting (**Craftable** column).
 
@@ -175,7 +195,7 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 | Strong Hammer | 16 | 120g | yes | +4g earned, +5% gold |
 | Lucky Clover | 18 | 333g | yes | +10% gem luck |
 | Compass | 20 | 155g | no | +20% chance to find a dungeon |
-| Crystal Ball | 22 | 220g | no | +7% faster dungeon exploration |
+| Crystal Ball | 22 | 220g | no | +12% faster dungeon exploration |
 | Great Axe | 22 | 150g | yes | +4% XP, +3% gold |
 | Red Potion III | 22 | 145g | yes | +5% XP |
 | Great Hammer | 24 | 190g | yes | +8% gold |
@@ -184,19 +204,22 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 | Dragon Teeth | 26 | 200g | yes | +8% gem luck |
 | Gold Ring | 30 | 250g | yes | +10% gold |
 | Treasure Map | 30 | 250g | no | +30% chance to find a dungeon |
+| Miner's Torch | 32 | 280g | no | +15% faster dungeon exploration |
 | Epic Axe | 35 | 290g | yes | +6% XP, +4% gold |
 | Red Potion IV | 35 | 280g | yes | +8% XP |
-| Delver's Ring | 40 | 360g | no | +10% faster dungeon exploration |
+| Delver's Ring | 40 | 360g | no | +15% faster dungeon exploration |
 | Epic Hammer | 40 | 300g | yes | +12% gold |
 | Snow Banner | 40 | 350g | no | +60% 7-day streak reward |
 | Sword | 45 | 350g | yes | +16% gem luck |
 | Blue Potion IV | 50 | 480g | yes | +4 XP per review |
 | Red Potion V | 55 | 420g | yes | +10% XP |
+| Spelunker's Rope | 55 | 480g | no | +20% faster dungeon exploration, +3% XP |
 | Blue Potion V | 60 | 580g | yes | +5 XP per review |
 | Crown | 60 | 500g | yes | +4% XP, +8% gold |
 | Meat Feast | 65 | 380g | no | +3% XP, +3g earned |
 | Shield | 70 | 550g | yes | +8% XP, +4% gold |
 | Falcon Bow | 72 | 520g | yes | +24% gem luck |
+| Cartographer's Kit | 75 | 650g | no | +20% faster dungeon exploration, +20% chance to find a dungeon |
 | Reinforced Shield | 78 | 650g | no | +8% gold, +4% XP |
 | Legendary Hammer | 80 | 580g | yes | +18% gold |
 | Legendary Axe | 85 | 800g | yes | +15% XP, +5% gold |
@@ -205,12 +228,17 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 | Battle Axe | 95 | 900g | no | +17% XP, +5% gold |
 | Piggy Bank | 95 | 900g | no | +5g earned, +10% gold |
 | Chronicle of Ascension | 100 | 1500g | no | +1 prestige point per prestige, +5% XP |
+| Elixir of Insight | 100 | 1100g | no | +12% XP, +8% gem luck |
+| Royal Banner | 105 | 1000g | no | +75% 7-day streak reward |
 | Enchanted Lamp | 110 | 900g | no | +10% gold, +16% gem luck |
+| Dragonbone Axe | 115 | 1200g | yes | +20% XP, +6% gold |
+| Titan's Hammer | 120 | 1200g | yes | +24% gold, +3% XP |
+| Prospector's Pick | 125 | 1300g | no | +25% faster dungeon exploration, +25% chance to find a dungeon |
 
-### Obtainable with gems only (17)
+### Obtainable with gems only (22)
 
-These have no price and never appear for sale. The only way to get one is crafting — one gem
-of each of the five colors, which rolls a random item you don't own yet.
+These never appear for sale. The only way to get one is [crafting](#gems), priced by the item's
+level.
 
 | Item | Level | Effect |
 |---|---|---|
@@ -218,19 +246,24 @@ of each of the five colors, which rolls a random item you don't own yet.
 | Island | 12 | +30% 7-day streak reward |
 | Blue Ring | 18 | +5% XP |
 | Silver Key | 22 | New stock every 2 hours instead of 4 |
-| Lantern | 25 | +18% faster dungeon exploration |
+| Lantern | 25 | +25% faster dungeon exploration |
 | Coin Chest | 30 | +8g earned, +5% gold |
-| Steel Shoulders | 35 | +4% XP, +3g earned |
+| Steel Spaulders | 35 | +4% XP, +3g earned |
+| Oath Ring | 35 | +50% 7-day streak reward |
 | Skull | 40 | +10% gold, +10% gem luck |
+| Prism | 40 | Lets you trade gems in the shop (see [Shop](#shop)) |
 | Golden Key | 45 | 2 free restocks per day instead of 1 |
 | Trophy Cup | 50 | +15% gold |
 | Void's Eye | 50 | +6% XP, +6% gold, +10% gem luck |
 | Blue Shield | 55 | +40% gem luck |
 | Palm Tree | 60 | +8g earned |
+| Hourglass | 60 | +30% faster dungeon exploration |
 | Gemstone | 70 | +12% gold, +13% gem luck |
 | Lucky Necklace | 78 | +2% XP, +2% gold |
 | Rune Gemstone | 80 | +10% XP, +10% gold |
 | Tome of Beginnings | 90 | +1 prestige point per prestige |
+| Ancient Coin | 110 | +10g earned |
+| Dragon Heart | 130 | +12% XP, +12% gold, +15% gem luck |
 
 ### Found in dungeons (8)
 
@@ -252,7 +285,7 @@ into the pool to be found again.
 
 ### Keys are a special case
 
-The three keys are the only items that grant no stats at all. Instead of making your rewards
+Apart from the Prism, the three keys are the only items that grant no stats at all. Instead of making your rewards
 bigger, they change how the shop behaves — and unlike everything else, they have to be collected
 in order.
 
@@ -269,7 +302,7 @@ Owning a higher tier key doesn't interfere with the effects of the previous tier
 
 **Unlocks at level 10.** Once you've [prestiged](#prestige) it stays unlocked no matter what level you drop back to.
 
-15 goals worked through one at a time, in a fixed order. Each pays a reward, and the next
+16 goals worked through one at a time, in a fixed order. Each pays a reward, and the next
 one only opens when the current one is done. **Counters start from zero the moment a milestone
 opens** — nothing you did before it counts.
 
@@ -287,11 +320,12 @@ The `CollectQuest` panel shows the one you're on. The `▸` button beside it ope
 | 8 | Prestige 2 times | Magnets appear in the shop |
 | 9 | Reach a new 12-day streak | Accumulator to +15% cap |
 | 10 | Craft 6 items | Bonus quest gold +20% |
-| 11 | Complete the bonus quest 7 times | Buff drop chance to 20% |
+| 11 | Complete the bonus quest 7 times | Bonus quest buff award chance to 20% |
 | 12 | Complete both daily quests 15 times | Accumulator to +20% cap |
-| 13 | Complete the bonus quest 10 times | Buff drop chance to 25% |
+| 13 | Complete the bonus quest 10 times | Bonus quest buff award chance to 25% |
 | 14 | Prestige 4 times | Accumulator also boosts gold |
 | 15 | Loot 3 items from dungeons | Dungeons bigger by 1 branching |
+| 16 | Reach a new 16-day streak | Buffs last 4 days |
 
 **Quest reroll** puts a `⟳` button on each unfinished daily quest once #6 is done. It swaps that
 quest for a different kind, keeping the other one and its progress, and can be used once every
@@ -304,7 +338,7 @@ items remain craftable than the milestone still needs, the row reads `(will requ
 prestiging empties your collection and so refills the pool. A level-up can take the note back off
 by unlocking new items.
 
-**Craft gem-only items first** narrows crafting to the 15 items that have no gold price — the ones
+**Craft gem-only items first** narrows crafting to the 22 items that have no gold price — the ones
 crafting is the only route to — at the usual cost. Once you own all of those that have unlocked at
 your level, crafting goes back to drawing from everything.
 
@@ -327,10 +361,10 @@ prefixed with what that upgrade pays — **Faster charging**, or **Gold bonus** 
 
 ### Temporary buffs
 
-From milestone #4 on, completing the bonus quest can drop a buff. It lasts **3 days** and starts
-itself — there's nothing to activate and nothing to save for later. The drop chance is 15%, rising
-to 20% and then 25% further along the track. Running buffs are listed under **Temporary buffs** in
-the panel, below your items, with the days each has left.
+From milestone #4 on, completing the bonus quest can award a buff. It lasts **3 days**, or 4 once
+milestone #16 is done. The chance is 15%, rising to 20%
+and then 25% as more milestones are completed. Running buffs are listed under **Temporary buffs** in the
+CollectQuest window.
 
 | Buff | Group | What it does |
 |---|---|---|
@@ -366,13 +400,12 @@ charge rate; the fourth upgrade is the closing one and changes what the charge d
 **Magnets only turn up while an upgrade is in progress.** With nothing to collect for, they stop
 appearing — including in the gaps between filling one upgrade and the track unlocking the next.
 
-Completing the bonus quest has a 10% chance of dropping one, rolled separately from the buff, so a
+Completing the bonus quest has a 10% chance of awarding one, rolled separately from the buff, so a
 single completion can give both. This starts as soon as the first upgrade opens.
 
 The shop only stocks them once milestone #8 is done. From then on a restock has the same 10%
 chance of offering one in place of an item, at a flat 50 gold, never more than one at a time —
-and since a restock only happens while you have the shop open, you never miss one. Once you own
-everything the shop sells it drops its item list, so magnets stop appearing there until you prestige.
+and since a restock only happens while you have the shop open, you never miss one.
 
 The upgrade completes itself the moment you find the last magnet.
 
@@ -386,10 +419,22 @@ Every answered card has a **1 in 400** chance of uncovering an entrance. `Again`
 that, the same fifth it's worth of a review's XP. Only one dungeon run is active at a time — the current
 one has to be finished before another entrance can be found.
 
+Difficulty moves both dungeon chances (finding an entrance and the next branching) by half as much as
+it moves XP: 15% higher on Casual, 15% lower on Heavy User.
+
+| Difficulty | Entrance | Next branching |
+|---|---|---|
+| Casual | 1 in 348 | 1 in 174 |
+| Steady | 1 in 400 | 1 in 200 |
+| Heavy User | 1 in 471 | 1 in 235 |
+
+Those are the chances per answer, before items and the bonus that builds up after 100 answers with nothing found.
+
 ### Venturing
 
 Inside, at first all there is to do is keep reviewing. After **50 reviews** (including `Again` at full value) 
 since the entrance or last branching, every answer rolls **1 in 200** (a fifth of that for `Again`) for the next one.
+Faster dungeon exploration speeds up both parts by the same amount: at +25% the wait is 40 reviews and the roll 1 in 160. The wait never drops below 20 reviews.
 Once a branching is found, the `Dungeon` button on the bottom bar will get highlighted.
 
 ### Branching pathways
@@ -497,7 +542,7 @@ within reach, and stays there afterwards.
 **You lose the items themselves, not just access to them.** Your collection is emptied, and
 reaching an item's level again doesn't give it back — you have to buy or craft it a second
 time, at full price. That's the real cost of prestiging early, since items unlock as high as
-level 110.
+level 130.
 
 **Your streak is not affected.** It's read from Anki's review history, so both the current run
 and your all-time best reappear as soon as the game next checks, and a reward you've already
@@ -508,12 +553,9 @@ pays 3, level 100 pays 7. The two tomes each add 1 more to every prestige you do
 them, and the prestige window breaks down where your points are coming from.
 
 **Trading gems for points.** The prestige window has a row that turns 3 of each color into
-1 extra point, using a button that only lights up once you hold 3 blue, 3 green, 3 pink,
-3 purple and 3 yellow. The point isn't paid at once — it's banked as "pending" and added to
-your next prestige, and you can repeat the trade as often as your gems allow. Since prestiging
-destroys your gems but keeps the pending points, it's worth spending every spare set this way
-just before you reset. Note the whole window is out of reach until you can prestige, so gems
-can't be banked during your first climb to level 50.
+1 extra point. Each further trade in the same run costs one more of each: 4, then 5, and so on,
+back to 3 after you prestige. The point isn't paid at once — it's banked as "pending" and added
+to your next prestige.
 
 | Upgrade | Each level gives |
 |---|---|
