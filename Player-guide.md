@@ -112,7 +112,7 @@ Every 7 days in a row pays one reward, and you can see which type is coming:
 
 | Type | Payout at level 20 | at level 50 |
 |---|---|---|
-| XP | 600 XP | 975 XP |
+| XP | 744 XP | 1,200 XP |
 | Gems | 2 gems + 18 gold | 3 gems + 45 gold |
 | Gold | 60 gold + 42 XP | 120 gold + 97 XP |
 
@@ -313,16 +313,16 @@ The `CollectQuest` panel shows the one you're on. The `▸` button beside it ope
 | 1 | Reach a new 4-day streak | Streak accumulator, +5% cap |
 | 2 | Complete the bonus quest 3 times | Bonus quest XP +15% |
 | 3 | Complete both daily quests 5 times | Craft gem-only items first |
-| 4 | Reach a new 8-day streak | Bonus quest can award buffs (15%) |
+| 4 | Reach a new 8-day streak | Bonus quest can award buffs (20%) |
 | 5 | Craft 3 items | Accumulator to +10% cap |
 | 6 | Complete the bonus quest 5 times | Quest reroll, once a week |
 | 7 | Complete both daily quests 10 times | Shop offers 4 items |
 | 8 | Prestige 2 times | Magnets appear in the shop |
 | 9 | Reach a new 12-day streak | Accumulator to +15% cap |
-| 10 | Craft 6 items | Bonus quest gold +20% |
-| 11 | Complete the bonus quest 7 times | Bonus quest buff award chance to 20% |
+| 10 | Craft 6 items | Bonus quest buff award chance to 25% |
+| 11 | Complete the bonus quest 7 times | Bonus quest gold +20% |
 | 12 | Complete both daily quests 15 times | Accumulator to +20% cap |
-| 13 | Complete the bonus quest 10 times | Bonus quest buff award chance to 25% |
+| 13 | Complete the bonus quest 10 times | Bonus quest buff award chance to 30% |
 | 14 | Prestige 4 times | Accumulator also boosts gold |
 | 15 | Loot 3 items from dungeons | Dungeons bigger by 1 branching |
 | 16 | Reach a new 16-day streak | Buffs last 4 days |
@@ -362,18 +362,19 @@ prefixed with what that upgrade pays — **Faster charging**, or **Gold bonus** 
 ### Temporary buffs
 
 From milestone #4 on, completing the bonus quest can award a buff. It lasts **3 days**, or 4 once
-milestone #16 is done. The chance is 15%, rising to 20%
-and then 25% as more milestones are completed. Running buffs are listed under **Temporary buffs** in the
+milestone #16 is done. The chance is 20%, rising to 25%
+and then 30% as more milestones are completed. Running buffs are listed under **Temporary buffs** in the
 CollectQuest window.
 
 | Buff | Group | What it does |
 |---|---|---|
-| Reviews pay 20% more XP | Reviews | Reviews only — quest and streak rewards are unaffected |
+| Reviews pay 20% more XP | Reviews | Reviews only — quest and streak rewards are unaffected. Multiplies the XP after all other bonuses |
 | Double quest rewards, bonus quest included | Quests | Doubles their XP, gold and gems |
 | Everything in the shop costs 20% less gold | Shop | Items, gems, magnets and paid restocks |
-| Crafting costs 4 gems instead of 5 | Crafting | The color you have fewest of is free |
+| Crafting skips your scarcest gem color | Crafting | The color you have fewest of is free |
 | Every gem reward is the most-needed color | Crafting | Changes which gem arrives, never how many |
 | Double gem rewards | Crafting | Every gem you're *awarded* — shop purchases are unaffected |
+| All dungeon progression is 30% faster | Dungeons | Multiplies both dungeon progression stats by 1.3. Not awarded below level 15 |
 
 **Only one buff per group runs at a time**, so the three crafting buffs never stack. Buffs from
 different groups can run together.
@@ -428,7 +429,7 @@ it moves XP: 15% higher on Casual, 15% lower on Heavy User.
 | Steady | 1 in 400 | 1 in 200 |
 | Heavy User | 1 in 471 | 1 in 235 |
 
-Those are the chances per answer, before items and the bonus that builds up after 100 answers with nothing found.
+Those are the chances per answer, before items, prestige upgrades, buffs and the bonus that builds up after 100 answers with nothing found.
 
 ### Venturing
 
@@ -466,6 +467,12 @@ settled when you claim.
 | Gold & gems | 14% |
 | Unknown item | 14% |
 
+### Gem scrambler
+
+Each branching you find has a **15%** chance to put a gem scrambler on the path ahead, but no more than one can be found per dungeon. It appears on the last review before the next branching (or the treasure) could be found (the 49th without faster exploration). If you hold fewer than **6 gems** at that moment, it doesn't appear, and a later branching can roll for it again.
+
+The scrambler takes every gem you hold and gives them back in random colors, but **one gem per 10**, rounded up, is destroyed in the process, e.g. by putting in 40 gems you get 36 back. Gems your pathways promised aren't yours until the treasure room, so they don't go in. Scrambling helps most when your gems lean heavily on a few colors. You can always choose to ignore it.
+
 ### Treasure room
 
 The treasure is reached after **3 to 6 branchings** (determined randomly). Bigger dungeons can be discovered after completing milestones.
@@ -501,6 +508,9 @@ late costs nothing, and neither does reviewing on your phone. It is intentionall
 so that you don't ever feel like you're forced into interrupting your flow of reviews in order to make
 optimal progress within the game.
 
+Queued reviews keep the temporary dungeon buff they were answered under: the ones answered while it ran still
+get it if it has run out by the time you pick. Therefore there's no point in trying to "save up" your reviews until you roll this buff.
+
 **Anki's undo feature never takes back something you've found.** An entrance, a branching, a treasure and the XP
 they paid all survive this. Instead the dungeon sits out one review for every review you undo,
 so undoing an answer to re-roll it costs exactly what it was trying to save. With this design, you can freely
@@ -519,6 +529,10 @@ one taken.
 
 The default order is `Unique item`, `Unmarked path`, `Gold & gems`, `Gems`, `Gold`.
 
+The same window has a separate setting for the [gem scrambler](#gem-scrambler): `Decide manually` (the default), `Always scramble` or `Always ignore`.
+
+Notifications for what auto-pick took or how it answered a scrambler can be turned off on their own, under `Options` → `Notifications` → `Auto-picked dungeon choices`.
+
 Auto-pick is a convenience feature that comes at a cost. Picking rewards by hand will often allow you to pick a better reward. For example a random gem costs 30g at the shop, and in dungeon the offered amounts vary, so sometimes it'll be better to pick gold, other time gems. With auto-pick you can only control the type of reward, not its overall value. After you picked an unknown item path, you also probably wouldn't pick an unmarked path anymore.
 
 Auto-pick only decides branching pathways. The treasure is still there for you to be claimed manually.
@@ -526,7 +540,7 @@ Auto-pick only decides branching pathways. The treasure is still there for you t
 ### Coming back to a big backlog
 
 If a sync leaves **5,000 or more** reviews set aside and auto-pick isn't already handling them, the
-Dungeon window offers to auto-pick that backlog to help with all the choices, even if auto-pick feature is still locked. You can set the order it should use before confirming. It's a one-time action: the regular auto-pick setting remains turned off. You still have to manually claim the treasures.
+Dungeon window offers to auto-pick that backlog to help with all the choices, even if auto-pick feature is still locked. You can set the order it should use, and what to do at a gem scrambler, before confirming. The scrambler choice applies to that backlog only, and one left on `Decide manually` stops the replay, just like a treasure. It's a one-time action: the regular auto-pick setting remains turned off. You still have to manually claim the treasures.
 
 As mentioned previously though — auto-pick comes at a cost and extra reviews are always queued up, so alternatively
 you can just take your time with the choices, even if there's a lot of them.
@@ -563,7 +577,9 @@ to your next prestige.
 | Gold bonus | +30% gold |
 | Gem luck | +30% gem luck |
 | Starting gold | +100 gold at the start of each run |
-| Streak reward | Doubles a 7-day streak payout (then triples, and so on) |
+| Streak reward | +40% 7-day streak rewards |
+| Dungeon discovery | +20% chance to find a dungeon |
+| Dungeon exploration | +20% faster dungeon exploration |
 
 Upgrades get dearer as you deepen them: the first level of an upgrade costs 1 point, the
 second 2, the third 3, and so on. Spreading points across several upgrades is much cheaper
