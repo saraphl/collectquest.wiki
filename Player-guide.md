@@ -128,16 +128,16 @@ other offers fill the remaining slots.
 | Gem of an unknown color | 5 |
 | Gem of a visible color | 4 |
 | Gem of the color you have fewest of | 4 |
-| [Refinement shard](#refinement-shards) | 13 |
+| [Refinement shard](#refinement-shards) | 8 |
 | [Magnet](#magnets) | 2 |
 
 - **Gems** come in 3 offers: 30 gold for a random color that is unknown to the buyer, 45 for a random color that is visible   
   to the buyer, or 60 for the one you have fewest of.
-- **Fine items.** An item on offer has a 5% chance to be [Fine](#item-quality), at the normal price.
+- **Fine items.** An item on offer has a 5% chance to be [Fine](#item-quality), except items granting prestige points, at the normal price.
 - **Refinement shards** for 50 gold each, once [refinement](#refinement) is unlocked.
 - **Crafting** makes an item you don't own yet, for one gem of each color per 30 levels of its
   unlock level. Some items can *only* be obtained this way — they have no gold price. A craft has
-  a 5% chance to come out [Fine](#item-quality). See [Gems](#gems).
+  a 5% chance to come out [Fine](#item-quality), except items granting prestige points. See [Gems](#gems).
 - **Trading gems** needs the Prism. It trades the color you have most of for the one you have
   fewest of: 2 for 1 at the start of each day, then one more gem for every trade after that.
 - **Automatic restock** happens every 4 hours for everyone, with no key needed. A Silver key
@@ -175,7 +175,7 @@ Once gem luck % is applied to the base gem chance, the final chance pushed past 
 
 ## Items
 
-103 items in total, from three places: the shop, gem crafting, and [dungeon](#dungeons) treasure.
+111 items in total, from three places: the shop, gem crafting, and [dungeon](#dungeons) treasure.
 6 items improving the shard luck stat only appear once [refinement](#refinement-shards) is unlocked.
 An item can only be owned once, and the stats of all your items add up.
 
@@ -187,25 +187,25 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 
 | Item | Level | Gold | Craftable | Effect |
 |---|---|---|---|---|
-| Cup | 1 | 25g | yes | +2g per level |
+| Cup | 1 | 25g | yes | +1g per level |
 | Package | 1 | 28g | yes | +3% gem luck |
 | Stone | 1 | 18g | yes | +1% XP |
-| Bracelet | 2 | 40g | yes | +2g per level, +1% XP |
+| Bracelet | 2 | 40g | yes | +1g per level, +1% XP |
 | Red potion | 2 | 40g | yes | +2% XP |
 | Fish | 3 | 42g | yes | +5% gem luck |
-| Hard tooth | 5 | 45g | yes | +3g per level |
+| Hard tooth | 5 | 45g | yes | +1g per level, +5% 7-day streak reward |
 | Poison tooth | 5 | 50g | yes | +5% gem luck |
-| Red teeth | 5 | 48g | yes | +2g per level, +2% gold |
+| Red teeth | 5 | 48g | yes | +1g per level, +2% gold |
 | Axe | 8 | 60g | yes | +2% XP, +1% gold |
 | Crystal | 8 | 65g | yes | +3% XP |
 | Wood shield | 8 | 70g | yes | +2% gem luck, +1g per level |
-| Hammer | 10 | 80g | yes | +4g per level |
+| Hammer | 10 | 80g | yes | +2g per level |
 | Red potion II | 10 | 75g | yes | +3% XP |
 | Bronze key | 12 | 120g | yes | Lets you restock the shop: 1 free/day, then 15g+ |
 | Strong axe | 14 | 95g | yes | +2% XP, +2% gold |
 | Blue potion | 15 | 140g | yes | +1 XP per review |
 | Smoke pipe | 15 | 90g | yes | +12% chance to find a dungeon |
-| Strong hammer | 16 | 120g | yes | +4g per level, +5% gold |
+| Strong hammer | 16 | 120g | yes | +2g per level, +5% gold |
 | Training shield | 16 | 130g | yes | +12% shard luck |
 | Lucky clover | 18 | 333g | yes | +10% gem luck |
 | Compass | 20 | 155g | no | +20% chance to find a dungeon |
@@ -221,7 +221,7 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 | Epic axe | 35 | 290g | yes | +6% XP, +4% gold |
 | Red potion IV | 35 | 280g | yes | +8% XP |
 | Blue potion II | 40 | 340g | yes | +2 XP per review |
-| Delver's ring | 40 | 360g | no | +15% faster dungeon exploration |
+| Delver's ring | 40 | 360g | no | +18% faster dungeon exploration |
 | Epic hammer | 40 | 300g | yes | +12% gold |
 | Snow banner | 40 | 350g | no | +20% 7-day streak reward, +8% gold |
 | Cudgel | 42 | 380g | yes | +18% shard luck, +5% XP |
@@ -232,25 +232,25 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 | Spelunker's rope | 55 | 480g | no | +20% faster dungeon exploration, +3% XP |
 | Tankard | 55 | 470g | yes | +25% shard luck, +6% gold |
 | Crown | 60 | 500g | yes | +4% XP, +8% gold |
-| Meat feast | 65 | 380g | no | +3% XP, +3g per level |
+| Meat feast | 65 | 380g | no | +3% XP, +7g per level |
 | Blue potion III | 70 | 645g | yes | +3 XP per review |
 | Shield | 70 | 550g | yes | +8% XP, +4% gold |
 | Falcon bow | 72 | 520g | yes | +24% gem luck |
 | Cartographer's kit | 75 | 650g | no | +20% faster dungeon exploration, +20% chance to find a dungeon |
-| Reinforced shield | 78 | 650g | no | +8% gold, +4% XP |
+| Reinforced shield | 78 | 650g | no | +12% gold, +6% XP |
 | Legendary hammer | 80 | 580g | yes | +18% gold |
 | Legendary axe | 85 | 800g | yes | +15% XP, +5% gold |
 | Candle of Focus | 90 | 750g | no | +32% gem luck |
 | War hammer | 90 | 900g | no | +20% gold, +2% XP |
 | Battle axe | 95 | 900g | no | +17% XP, +5% gold |
 | Grappling hook | 95 | 950g | no | +20% faster dungeon exploration, +12% gold |
-| Piggy bank | 95 | 900g | no | +5g per level, +10% gold |
+| Piggy bank | 95 | 900g | no | +8g per level, +15% gold |
 | Blue potion IV | 100 | 1100g | yes | +4 XP per review |
 | Chronicle of Ascension | 100 | 1500g | no | +1 prestige point per prestige, +5% XP |
 | Elixir of Insight | 100 | 1100g | no | +12% XP, +8% gem luck |
 | Witch's hat | 100 | 1100g | no | +40% chance to find a dungeon, +16% gem luck |
-| Royal banner | 105 | 1000g | no | +25% 7-day streak reward, +10% XP |
-| Enchanted lamp | 110 | 900g | no | +10% gold, +16% gem luck |
+| Royal banner | 105 | 1000g | no | +30% 7-day streak reward, +12% XP |
+| Enchanted lamp | 110 | 900g | no | +14% gold, +20% gem luck |
 | Obsidian axe | 110 | 1200g | no | +25% faster dungeon exploration, +10% XP |
 | Dragonbone axe | 115 | 1200g | yes | +20% XP, +6% gold |
 | Titan's hammer | 120 | 1200g | yes | +24% gold, +3% XP |
@@ -266,10 +266,11 @@ level.
 |---|---|---|
 | Leaf | 8 | +6% gem luck |
 | Island | 12 | +10% 7-day streak reward, +2% XP |
+| Lucky necklace | 14 | +2% XP, +2% gold |
 | Blue ring | 18 | +5% XP |
 | Silver key | 22 | New stock every 2 hours instead of 4 |
 | Lantern | 25 | +25% faster dungeon exploration |
-| Coin chest | 30 | +8g per level, +5% gold |
+| Coin chest | 30 | +10g per level, +5% gold |
 | Sickle | 30 | +15% shard luck, +8% gem luck |
 | Steel spaulders | 35 | +4% XP, +3g per level |
 | Oath ring | 35 | +15% 7-day streak reward, +5% XP |
@@ -279,32 +280,36 @@ level.
 | Trophy cup | 50 | +15% gold |
 | Void's eye | 50 | +6% XP, +6% gold, +10% gem luck |
 | Blue shield | 55 | +40% gem luck |
-| Palm tree | 60 | +11g per level |
+| Palm tree | 60 | +18g per level |
 | Hourglass | 60 | +30% faster dungeon exploration |
 | Librarian's candle | 65 | +15% faster dungeon exploration, +12% gem luck |
 | Gemstone | 70 | +12% gold, +13% gem luck |
 | Spear | 70 | +30% shard luck, +15% chance to find a dungeon |
-| Lucky necklace | 78 | +2% XP, +2% gold |
 | Rune gemstone | 80 | +10% XP, +10% gold |
 | Tome of Beginnings | 90 | +1 prestige point per prestige |
-| Ancient coin | 95 | +14g per level |
+| Ancient coin | 95 | +22g per level |
 | Pilgrim's locket | 120 | +45% chance to find a dungeon, +15% 7-day streak reward |
 | Dragon heart | 130 | +12% XP, +12% gold, +15% gem luck |
 
-### Found in dungeons (8)
+### Found in dungeons (16)
 
-A [dungeon](#dungeons) treasure is the only place they come from, and a dungeon awards at most one of them. Level doesn't gate them; some are simply rarer than others.
+A [dungeon](#dungeons) treasure is the only place they come from, and a dungeon awards at most one of them, or two with a [bonus item](#treasure-room). Some are rarer than others.
 
-| Item | Chance | Effect |
-|---|---|---|
-| Bronze helm | 18% | +7% XP |
-| Mushroom | 18% | +9% XP |
-| Slingshot | 15% | +3g per level, +7% gold |
-| Poison | 12% | +11% faster dungeon exploration |
-| Winged shoes | 12% | +38% chance to find a dungeon |
-| Skull scroll | 9% | +15% faster dungeon exploration |
-| Loot bag | 9% | +5% gold, +8% gem luck |
-| Red-eyed skull | 6% | +20% gem luck |
+Each comes in two tiers. Tier 1 can drop at any level. Tier 2
+starts dropping once you reach the specific item's tier 2 level, and until you own it, it takes the place of its tier 1 version, even if you
+don't own that one yet. Once you own tier 2, tier 1 can drop again. Which item and tier you
+get is decided when the branching offering it appears.
+
+| Item | Chance | Level | Effect | Tier 2 level | Tier 2 effect |
+|---|---|---|---|---|---|
+| Bronze helm | 18% | 30 | +7% XP | 60 | +11% XP |
+| Mushroom | 18% | 45 | +9% XP | 90 | +16% XP |
+| Slingshot | 15% | 25 | +3g per level, +7% gold | 50 | +6g per level, +11% gold |
+| Poison | 12% | 20 | +11% faster dungeon exploration | 40 | +16% faster dungeon exploration |
+| Winged shoes | 12% | 40 | +38% chance to find a dungeon | 80 | +50% chance to find a dungeon |
+| Skull scroll | 9% | 35 | +15% faster dungeon exploration | 70 | +24% faster dungeon exploration |
+| Loot bag | 9% | 30 | +5% gold, +8% gem luck | 60 | +8% gold, +12% gem luck |
+| Red-eyed skull | 6% | 60 | +20% gem luck | 120 | +36% gem luck |
 
 Like everything else in your collection they are lost when you [prestige](#prestige), and go back
 into the pool to be found again.
@@ -329,23 +334,23 @@ Items come in three qualities. The quality goes in front of the name, which is c
 
 | Quality | Stats | Where it comes from |
 |---|---|---|
-| Normal | as listed | Everywhere |
-| **Fine** (green) | ×1.25 | 5% of shop offers and crafts, 25% of dungeon items, or [refining](#refinement) a Normal item |
-| **Superior** (purple) | ×1.6 | 12.5% of dungeon items, refining a Fine item, or a lucky refine |
+| Normal | as listed | The shop and gem crafting |
+| **Fine** (green) | ×1.25 | 5% of shop offers and crafts, 70% of dungeon items, or [refining](#refinement) a Normal item |
+| **Superior** (purple) | ×1.6 | 30% of dungeon items, refining a Fine item, or a lucky refine |
 
 For example a Fine Stone gives +1.25% XP instead of +1%. A Fine shop offer costs the same as a
 Normal one. A dungeon item's quality is revealed in the treasure room.
 
 The keys and the Prism have no stats, so they're always Normal. Prestige points aren't multiplied
 either: each quality adds **+1 point** instead, but their refinement is 5 times more expensive than other items in the same level range.
+Items granting prestige are always bought/crafted in normal quality.
 
 Like the items themselves, quality is lost when you [prestige](#prestige).
 
 ### Refinement
 
 Refinement is unlocked through [prestige](#prestige), one 30-level range at a time: the first level lets you
-refine items up to level 30, the second up to 60, and so on up to 150. Dungeon items can't be refined — they can already
-be looted as either Fine (25% rate) or Superior (12.5% rate).
+refine items up to level 30, the second up to 60, and so on up to 150.
 
 It raises an owned item by one quality step: Normal to Fine, then Fine to Superior. It always
 succeeds. It is done in the Items window by clicking a `Refine` button next to the item you want to refine.
@@ -422,6 +427,8 @@ by unlocking new items.
 **Craft gem-only items first** narrows crafting to the 24 items that have no gold price — the ones
 crafting is the only route to — at the usual cost. Once you own all of those that have unlocked at
 your level, crafting goes back to drawing from everything.
+
+**Loot 3 items from dungeons** counts every item a treasure pays, so a [bonus item](#treasure-room) counts too.
 
 **Refine 5 items to Superior** counts every [refinement](#refinement) that makes an item Superior, whatever the item's level. A Fine step doesn't count, and neither does a Superior item found in a dungeon.
 
@@ -533,7 +540,7 @@ A branching offers **2 or 3 pathways** and gives 110 XP for being found. Once [r
 contains, whether or not the buff is still running by then. Gem *colors* are the one exception, and are
 settled when you claim.
 
-**Unknown item** pathway doesn't reveal what the received item will be. It promises a unique item you don't own yet, as long as the dungeon still has its one to give. **At most one unique item** can be found per dungeon, and more unknown item paths will stop appearing until the end of the dungeon. If one of the unmarked path choices picked before already awarded a unique item, this one will award nothing, so for example if you already picked 3 unmarked paths, it may or may not be worth it to still go for the unknown item. If an unknown item pathway is offered but declined, it can still appear again.
+**Unknown item** pathway doesn't reveal what the received item will be. It promises a unique item you don't own yet, as long as the dungeon still has its one to give. Once this pathway is chosen anywhere in the dungeon, more unknown item paths will stop appearing until the end of that dungeon. If one of the unmarked path choices picked before already awarded a unique item, this one will award nothing, so for example if you already picked 3 unmarked paths, it may or may not be worth it to still go for the unknown item. If an unknown item pathway is offered but declined, it can still appear again.
 
 **Unmarked path** is a gamble. A quarter of the time it awards nothing at all:
 
@@ -556,7 +563,8 @@ The scrambler takes every gem you hold and gives them back in random colors, but
 
 The treasure is reached after **3 to 6 branchings** (determined randomly). Bigger dungeons can be discovered after completing milestones. It's found the same way as a branching, with the same chance and minimum.
 
-Finding it gives 220 XP, and everything your pathways promised has been piling up quietly and is claimed here. A unique item found in the dungeon is revealed here too, with its [quality](#item-quality): 25% chance for Fine and 12.5% Superior.
+Finding it gives 220 XP, and everything your pathways promised has been piling up quietly and is claimed here. A unique item found in the dungeon is revealed here too, with its [quality](#item-quality): 70% chance for Fine and 30% Superior.
+If it's a tier 2 item, there's also a **33%** chance to get a bonus tier 1 item you don't own, different from the tier 2 item you just received. This tier 1 item will never be higher in level than the tier 2, with its own quality roll.
 The Dungeon window has to be opened to claim the treasure. Claiming closes the dungeon and starts the search for the next entrance. Nothing expires, so an unclaimed treasure can sit there as long as you like.
 
 Afterwards the Dungeon window keeps showing what that dungeon awarded and what you took at each
