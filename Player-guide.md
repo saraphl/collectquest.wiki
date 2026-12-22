@@ -169,7 +169,7 @@ slots — owning an item is the same as using it, and everything you own counts 
 
 Stats can be fractions once [item quality](#item-quality) multiplies them, e.g. +1.25% XP.
 
-The **Stats** section of the CollectQuest panel shows each stat's total from everything that raises it: your items, [prestige](#prestige) stat upgrades, the [streak accumulator](#streak-accumulator)'s charge, and the [dungeon](#dungeons) bonus that builds up from the 100th answer with nothing found, while it's active. [Temporary buffs](#temporary-buffs) aren't counted — they're listed in their own section.
+The **Stats** window, opened with the `▸` beside the Stats heading in the CollectQuest window, shows each stat's total from everything that raises it: your items, [prestige](#prestige) stat upgrades, and the [dungeon](#dungeons) bonus that builds up from the 100th answer with nothing found, while it's active. XP and gold also include the [streak accumulator](#streak-accumulator), multiplied on top. [Temporary buffs](#temporary-buffs) aren't counted — they're listed in their own section of the same window.
 
 Once gem luck % is applied to the base gem chance, the final chance pushed past 100% awards one gem outright and rolls what's left over for another, so 120% is a guaranteed gem plus a 20% shot at a second — no luck is ever wasted.
 
@@ -179,7 +179,7 @@ Once gem luck % is applied to the base gem chance, the final chance pushed past 
 6 items improving the shard luck stat only appear once [refinement](#refinement-shards) is unlocked.
 An item can only be owned once, and the stats of all your items add up.
 
-The CollectQuest panel shows how many you have. The `▸` button beside the heading opens a separate window with full list of owned items and what their stats alone add up to.
+The CollectQuest window shows how many you have. The `▸` button beside the heading opens a separate window with full list of owned items and what their stats alone add up to.
 
 ### Bought with gold (69)
 
@@ -222,7 +222,7 @@ Available in the shop once you reach the listed level. Most can also turn up fro
 | Red potion IV | 35 | 280g | yes | +8% XP |
 | Blue potion II | 40 | 340g | yes | +2 XP per review |
 | Delver's ring | 40 | 360g | no | +18% faster dungeon exploration |
-| Epic hammer | 40 | 300g | yes | +12% gold |
+| Epic hammer | 40 | 300g | yes | +5g per level, +6% gold |
 | Snow banner | 40 | 350g | no | +20% 7-day streak reward, +8% gold |
 | Cudgel | 42 | 380g | yes | +18% shard luck, +5% XP |
 | Sword | 45 | 350g | yes | +16% gem luck |
@@ -272,12 +272,12 @@ level.
 | Lantern | 25 | +25% faster dungeon exploration |
 | Coin chest | 30 | +10g per level, +5% gold |
 | Sickle | 30 | +15% shard luck, +8% gem luck |
-| Steel spaulders | 35 | +4% XP, +3g per level |
+| Steel spaulders | 35 | +4% XP, +5g per level |
 | Oath ring | 35 | +15% 7-day streak reward, +5% XP |
 | Skull | 40 | +10% gold, +10% gem luck |
 | Prism | 40 | Lets you trade gems in the shop |
 | Golden key | 45 | 2 free restocks per day instead of 1 |
-| Trophy cup | 50 | +15% gold |
+| Trophy cup | 50 | +6g per level, +8% gold |
 | Void's eye | 50 | +6% XP, +6% gold, +10% gem luck |
 | Blue shield | 55 | +40% gem luck |
 | Palm tree | 60 | +18g per level |
@@ -293,7 +293,7 @@ level.
 
 ### Found in dungeons (16)
 
-A [dungeon](#dungeons) treasure is the only place they come from, and a dungeon awards at most one of them, or two with a [bonus item](#treasure-room). Some are rarer than others.
+A [dungeon](#dungeons) treasure is the only place they come from. A dungeon never awards the same one twice, in either tier, and may add a [bonus item](#treasure-room). Some are rarer than others.
 
 Each comes in two tiers. Tier 1 can drop at any level. Tier 2
 starts dropping once you reach the specific item's tier 2 level, and until you own it, it takes the place of its tier 1 version, even if you
@@ -403,12 +403,12 @@ The `CollectQuest` panel shows the one you're on. The `▸` button beside it ope
 | 6 | Complete the bonus quest 5 times | Quest reroll, once a week |
 | 7 | Complete both daily quests 10 times | Shop offers 4 items |
 | 8 | Prestige 2 times | Magnets appear in the shop |
-| 9 | Reach a new 12-day streak | Accumulator to +15% cap |
+| 9 | Reach a new 12-day streak | Accumulator also boosts gold |
 | 10 | Craft 6 items | Bonus quest buff award chance to 25% |
 | 11 | Complete the bonus quest 7 times | Bonus quest gold +20% |
-| 12 | Complete both daily quests 15 times | Accumulator to +20% cap |
+| 12 | Complete both daily quests 15 times | Accumulator to +15% cap |
 | 13 | Complete the bonus quest 10 times | Bonus quest buff award chance to 30% |
-| 14 | Prestige 4 times | Accumulator also boosts gold |
+| 14 | Prestige 4 times | Accumulator to +20% cap |
 | 15 | Loot 3 items from dungeons | Dungeons bigger by 1 branching |
 | 16 | Reach a new 16-day streak | Buffs last 4 days |
 | 17 | Refine 5 items to Superior | Refining can skip to Superior (10%) |
@@ -436,18 +436,14 @@ Milestones aren't affected by prestiging. They're supposed to be long-term goals
 
 ### Streak accumulator
 
-Unlocked by the first milestone and charges **1% per day**, up to a cap, and is lost when the streak breaks. 
-It adds to your XP bonus, so it's worth most early on, when you own few items.
+Unlocked by the first milestone and charges **1% per day**, up to a cap, and is lost when the streak breaks. Stat bonuses from the accumulator are multiplicative with your other stat sources.
 
 Streak accumulator has to be progressively charged, so **it starts from 1 charge on the day you unlock it**, 
 even if you already have a long streak going — the same rule every milestone objective follows.
 The same applies when a cap raise is unlocked — it won't jump up in charges by more than 1 a day.
 
-Once milestone #14 is done and its 15 magnets are found,
-the same charge that gives you XP bonus is added to your **gold** bonus as well. 
-You can see the current charge under **Streak accumulator** in the panel, below your items.
-While an upgrade is in progress, the magnets you have toward it are counted on the line beneath it, 
-prefixed with what that upgrade gives — **Faster charging**, or **Gold bonus** for the last one.
+Once milestone #9 is done and its 5 magnets are found, the same charge multiplies your **gold** bonus as well.
+You can see the current charge under **Streak accumulator** in the [Stats](#stats) window.
 
 ### Temporary buffs
 
@@ -455,7 +451,7 @@ From milestone #4 on, completing the bonus quest can award a buff. It lasts **3 
 milestone #16 is done. The day it's awarded on doesn't count, so a 3-day buff awarded today runs
 for the rest of today and the next 3 days. The chance is 20%, rising to 25%
 and then 30% as more milestones are completed. Running buffs are listed under **Temporary buffs** in the
-CollectQuest window.
+[Stats](#stats) window.
 
 | Buff | Group | What it does |
 |---|---|---|
@@ -476,15 +472,15 @@ Temporary buffs stay active after prestiging.
 
 ### Magnets
 
-Magnets upgrade the accumulator. Each of the first three caps the track grants opens a faster
-charge rate; the fourth upgrade is the closing one and changes what the charge does instead:
+Magnets upgrade the accumulator. The cap raises from milestones #5, #12 and #14 each open a faster
+charge rate, and milestone #9 opens one that widens the charge to gold. They're collected in this order:
 
 | Unlocked by | Magnets needed | What it does |
 |---|---|---|
 | Accumulator to +10% cap | 3 | charges 1.5% per day |
-| Accumulator to +15% cap | 5 | charges 2% per day |
-| Accumulator to +20% cap | 10 | charges 2.5% per day |
-| Milestone #14 | 15 | the charge also counts as **gold** bonus |
+| Accumulator also boosts gold | 5 | the charge also multiplies **gold** bonus |
+| Accumulator to +15% cap | 10 | charges 2% per day |
+| Accumulator to +20% cap | 15 | charges 2.5% per day |
 
 **Magnets only turn up while an upgrade is in progress.** With nothing to collect for, they stop
 appearing — including in the gaps between filling one upgrade and the track unlocking the next.
@@ -509,7 +505,7 @@ one has to be finished before another entrance can be found.
 Inside, every answer has a **1 in 150** (a fifth of that for `Again`) chance for discovering branching pathways, but they can't show up before **30 reviews** (including `Again` at full value) have passed. A lucky roll during those reviews means the branching shows up as soon as the minimum is reached. This required minimum resets after each branching.
 
 Faster dungeon exploration speeds up both parts by the same amount (e.g. at +25% the wait is 24 reviews and the roll 1 in 120). Even with an increased chance, the minimum amount of reviews for progression will never go under 10.
-Once a branching is found, the `Dungeon` button on the bottom bar will get highlighted.
+Once a branching is found, the `Dungeon` button on the bottom bar will get highlighted. This can be turned off in `Options` → `Interface`.
 
 Difficulty moves both dungeon chances (finding an entrance and the next branching) and the wait between
 branchings by half as much as it moves XP: 15% faster on Casual, 15% slower on Heavy User.
@@ -524,34 +520,36 @@ Those are the chances per answer, before items, prestige upgrades, buffs and the
 
 ### Branching pathways
 
-A branching offers **2 or 3 pathways** and gives 110 XP for being found. Once [refinement](#refinement) is unlocked, a Shards pathway joins on top of them half the time, so a branching can then offer up to 4. Each pathway except "Unmarked path" shows exactly what reward it promises at the end before you take it.
+A branching offers **2 pathways**, or 3 a quarter of the time, and gives 110 XP for being found. Once [refinement](#refinement) is unlocked, a Shards pathway joins on top of them half the time, so a branching can then offer up to 4. Each pathway except "Unmarked path" shows exactly what reward it promises at the end before you take it.
 
 | Pathway | What it offers | How often it appears |
 |---|---|---|
-| Gold | 25–45 gold | 65% |
-| Gems | usually 1 or 2 gems | 65% |
-| Gold & gems | 15–30 gold, and often a gem | 57% |
+| Gold | 35–55 gold | 83% |
+| Gems | usually 1 or 2 gems | 39% |
+| Gold & gems | 15–30 gold, and often a gem | 35% |
 | Shards | usually 1 or 2 [shards](#refinement-shards) | 50%, once refinement is unlocked |
-| Unmarked path | a random reward, or nothing | 46% |
-| Unknown item | an item, named only at the treasure | 17% |
+| Unmarked path | a random reward, or nothing | 47% |
+| Unknown item | an item, named only at the treasure | 21% |
 
 **The amounts are decided the moment the branching appears.**
 [Temporary buffs](#temporary-buffs) work the same way — what the button showed is what the treasure
 contains, whether or not the buff is still running by then. Gem *colors* are the one exception, and are
 settled when you claim.
 
-**Unknown item** pathway doesn't reveal what the received item will be. It promises a unique item you don't own yet, as long as the dungeon still has its one to give. Once this pathway is chosen anywhere in the dungeon, more unknown item paths will stop appearing until the end of that dungeon. If one of the unmarked path choices picked before already awarded a unique item, this one will award nothing, so for example if you already picked 3 unmarked paths, it may or may not be worth it to still go for the unknown item. If an unknown item pathway is offered but declined, it can still appear again.
+**Unknown item** pathway doesn't reveal what the received item will be. It promises a unique item you don't own yet and haven't found earlier in the same dungeon. Once this pathway is chosen anywhere in the dungeon, more unknown item paths will stop appearing until the end of that dungeon. If an unknown item pathway is offered but declined, it can still appear again.
 
-**Unmarked path** is a gamble. A quarter of the time it awards nothing at all:
+**Unmarked path** is a gamble, and sometimes it awards nothing at all:
 
 | What it turns out to hold | Chance | Before refinement is unlocked |
 |---|---|---|
-| Nothing | 25% | 30% |
-| Gold | 16% | 19% |
-| Gems | 16% | 19% |
-| Gold & gems | 12.5% | 15% |
-| Shards | 16% | — |
-| Unknown item | 16% | 19% |
+| Nothing | 24.2% | 29.6% |
+| Gold | 15.2% | 18.5% |
+| Gems | 15.2% | 18.5% |
+| Gold & gems | 12.1% | 14.8% |
+| Shards | 15.2% | — |
+| Unknown item | 18.2% | 18.5% |
+
+After you own every dungeon item, or every one your level can drop, Unknown item slot is replaced by a **double reward**, at the same chance. It doubles one of the other rewards above (can't be nothing at that point).
 
 ### Gem scrambler
 
@@ -563,8 +561,8 @@ The scrambler takes every gem you hold and gives them back in random colors, but
 
 The treasure is reached after **3 to 6 branchings** (determined randomly). Bigger dungeons can be discovered after completing milestones. It's found the same way as a branching, with the same chance and minimum.
 
-Finding it gives 220 XP, and everything your pathways promised has been piling up quietly and is claimed here. A unique item found in the dungeon is revealed here too, with its [quality](#item-quality): 70% chance for Fine and 30% Superior.
-If it's a tier 2 item, there's also a **33%** chance to get a bonus tier 1 item you don't own, different from the tier 2 item you just received. This tier 1 item will never be higher in level than the tier 2, with its own quality roll.
+Finding it gives 220 XP, and everything your pathways promised has been piling up quietly and is claimed here. Unique items found in the dungeon are revealed here too, each with its own [quality](#item-quality): 70% chance for Fine and 30% Superior.
+If at least one of them is a tier 2 item, there's also a **33%** chance to get one bonus tier 1 item you don't own, different from every item this dungeon found. It will never be higher in level than the highest tier 2 among them, and has its own quality roll.
 The Dungeon window has to be opened to claim the treasure. Claiming closes the dungeon and starts the search for the next entrance. Nothing expires, so an unclaimed treasure can sit there as long as you like.
 
 Afterwards the Dungeon window keeps showing what that dungeon awarded and what you took at each
@@ -579,7 +577,7 @@ already do, so the collection you've built is what makes a dungeon worth more.
 |---|---|
 | Branching pathway found | 110 XP |
 | Treasure room reached | 220 XP |
-| Gold pathway | 25–45g |
+| Gold pathway | 35–55g |
 | Gems pathway | 110–160% gem chance |
 | Gold & gems pathway | 15–30g, and a 50–100% gem chance |
 | Shards pathway | 100–150% shard chance |
@@ -621,7 +619,7 @@ The same window has a separate setting for the [gem scrambler](#gem-scrambler): 
 
 Notifications for what auto-pick took or how it answered a scrambler can be turned off on their own, under `Options` → `Notifications` → `Auto-picked dungeon choices`.
 
-Auto-pick is a convenience feature that comes at a cost. Picking rewards by hand will often allow you to pick a better reward. For example a random gem costs 30g at the shop, and in dungeon the offered amounts vary, so sometimes it'll be better to pick gold, other time gems. With auto-pick you can only control the type of reward, not its overall value. After you picked an unknown item path, you also probably wouldn't pick an unmarked path anymore.
+Auto-pick is a convenience feature that comes at a cost. Picking rewards by hand will often allow you to pick a better reward. For example a random gem costs 30g at the shop, and in dungeon the offered amounts vary, so sometimes it'll be better to pick gold, other time gems. With auto-pick you can only control the type of reward, not its overall value.
 
 Auto-pick only decides branching pathways. The treasure is still there for you to be claimed manually.
 
